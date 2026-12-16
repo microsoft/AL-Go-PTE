@@ -65,14 +65,14 @@ jobs:
           lfs: true
 
       - name: Read settings
-        uses: microsoft/AL-Go/Actions/ReadSettings@da51dc4cc0dfc1b0eea35ab154cfb29196022220
+        uses: microsoft/AL-Go/Actions/ReadSettings@53fde3337c05526680b783a4a55371d53d93ec5a
         with:
           shell: ${{ inputs.shell }}
           project: ${{ inputs.project }}
           get: type,powerPlatformSolutionFolder,appRevision,appBuild
 
       - name: Build
-        uses: microsoft/AL-Go/Actions/BuildPowerPlatform@da51dc4cc0dfc1b0eea35ab154cfb29196022220
+        uses: microsoft/AL-Go/Actions/BuildPowerPlatform@53fde3337c05526680b783a4a55371d53d93ec5a
         with:
           shell: ${{ inputs.shell }}
           solutionFolder: ${{ inputs.project }}
@@ -83,7 +83,7 @@ jobs:
 
       - name: Calculate Artifact names
         id: calculateArtifactsNames
-        uses: microsoft/AL-Go/Actions/CalculateArtifactNames@da51dc4cc0dfc1b0eea35ab154cfb29196022220
+        uses: microsoft/AL-Go/Actions/CalculateArtifactNames@53fde3337c05526680b783a4a55371d53d93ec5a
         if: success() || failure()
         with:
           shell: ${{ inputs.shell }}
